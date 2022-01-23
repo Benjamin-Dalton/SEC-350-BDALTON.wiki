@@ -3,7 +3,7 @@ Ben Dalton
 SEC-350
 
 Notes:
--when making changes, please refer to the Important commands
+-when making changes, please refer to the Important commands\l
 -In the event of the interface being produced incorrectly, the interface can be deleted using the following command:
           +delete interfaces ethernet <interface name> address <address>
 -If deleted the interfaces can be set in place again using the command: set interfaces ethernet ethX address (IPADDRESS/MASK)
