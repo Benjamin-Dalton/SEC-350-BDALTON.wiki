@@ -43,7 +43,7 @@ set nat source rule 20 translation address masquerade
 38. set firewall name WAN-to-DMZ default-action drop
 39. set firewall name WAN-to-DMZ enable-default-log
 40. set firewall name WAN-to-DMZ rule 1 action accept
-41. set firewall name WAN-to-DMZ rule 1 state established enable
+41. set firewall name WAN-to-DMZ rule 1 state established enable(Good to here)
 42. set firewall name WAN-to-DMZ rule 10 action accept
 43. set firewall name WAN-to-DMZ rule 10 desc
 44. set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
