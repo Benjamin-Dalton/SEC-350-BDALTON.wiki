@@ -84,7 +84,7 @@ set nat source rule 20 translation address masquerade
 79. set firewall name WAN-to-LAN state established enable
 80. set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 81. set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
-82. set zone-policy zone LAN from DMZ firewall name DMZ-TO-LAN
+82. set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
 83. set zone-policy zone LAN from WAN firewall name WAN-to-LAN
 84. set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
 85. set zone-policy zone WAN from LAN firewall name LAN-to-WAN
