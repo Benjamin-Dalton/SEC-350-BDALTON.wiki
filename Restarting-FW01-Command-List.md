@@ -56,7 +56,7 @@ set nat source rule 20 translation address masquerade
 51. set firewall name DMZ-to-WAN rule 10 action accept
 52. set firewall name DMZ-to-WAN rule 10 destination port 123
 53. set firewall name DMZ-to-WAN rule 10 protocol udp
-54. set firewall name DMZ-to-LAN default-action drop
+54. set firewall name DMZ-to-LAN default-action drop(Good to here)
 55. set firewall name DMZ-to-LAN enable-default-log
 56. set firewall name DMZ-to-LAN rule 1 action accept
 57. set firewall name DMZ-to-LAN rule 1 state established enable
