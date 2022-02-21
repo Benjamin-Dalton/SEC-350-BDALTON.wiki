@@ -28,6 +28,7 @@
 24. set nat source rule 20 description
 25. set nat source rule 20 outbound-interface 'eth0'
 26. set nat source rule 20 source address 172.16.200.0/28
+set nat source rule 20 translation address masquerade
 27. set protocols rip interface eth2
 28. set protocols rip network 172.16.50.0/29
 29. set nat destination rule 10 desc
