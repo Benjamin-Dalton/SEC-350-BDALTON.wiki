@@ -91,7 +91,7 @@ set nat source rule 20 translation address masquerade
 76. set firewall name WAN-to-LAN default-action drop
 77. set firewall name WAN-to-LAN enable-default-log
 78. set firewall name WAN-to-LAN rule 1 action accept
-79. set firewall name WAN-to-LAN state established enable
+79. set firewall name WAN-to-LAN rule 1 state established enable
 80. set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 81. set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 82. set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
