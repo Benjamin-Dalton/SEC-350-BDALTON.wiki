@@ -1,4 +1,14 @@
-### IN order
+## IN order
+in FW01
+
+### Configure SSH:
+configure  
+set system login Champuser vyos authenticaion plaintext-password Fatercat01!  
+commit  
+save  
+set service ssh  
+
+### System and routing setup
 
 1. set system hostname fw01-BDalton  
 2. set system name server 10.0.17.2  
@@ -43,7 +53,7 @@ set nat source rule 20 translation address masquerade
 38. set firewall name WAN-to-DMZ default-action drop
 39. set firewall name WAN-to-DMZ enable-default-log
 40. set firewall name WAN-to-DMZ rule 1 action accept
-41. set firewall name WAN-to-DMZ rule 1 state established enable(Good to here)
+41. set firewall name WAN-to-DMZ rule 1 state established enable
 42. set firewall name WAN-to-DMZ rule 10 action accept
 43. set firewall name WAN-to-DMZ rule 10 desc
 44. set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
@@ -56,7 +66,7 @@ set nat source rule 20 translation address masquerade
 51. set firewall name DMZ-to-WAN rule 10 action accept
 52. set firewall name DMZ-to-WAN rule 10 destination port 123
 53. set firewall name DMZ-to-WAN rule 10 protocol udp
-54. set firewall name DMZ-to-LAN default-action drop(Good to here)
+54. set firewall name DMZ-to-LAN default-action drop
 55. set firewall name DMZ-to-LAN enable-default-log
 56. set firewall name DMZ-to-LAN rule 1 action accept
 57. set firewall name DMZ-to-LAN rule 1 state established enable
@@ -65,7 +75,7 @@ set nat source rule 20 translation address masquerade
 60. set firewall name DMZ-to-LAN rule 10 protocol udp
 61. set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
 62. set firewall name LAN-to-DMZ default-action drop
-63. set firewall name LAN-to-DMZ enable-default-log(Good to here)
+63. set firewall name LAN-to-DMZ enable-default-log
 64. set firewall name LAN-to-DMZ rule 10 action accept
 65. set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
 66. set firewall name LAN-to-DMZ rule 10 destination port 80
@@ -91,3 +101,70 @@ set nat source rule 20 translation address masquerade
 86. set system syslog host 172.16.200.10 facility kern level debug
 87. set system syslog host 172.16.200.10 format octet-counted
 88. set system syslog host 172.16.200.10 port 1514
+
+## Log setup for Log01  
+
+### Java Install  
+1. sudo yum install java-11-openjdk-headless.x86_64
+
+### Install mongoDB(SSH into log01)
+
+1. sudo nano /etc/yum.repos.d/mongodb-org.repo
+# in shell type
+[mongodb-org-4.2]
+name=MongoDB Repository
+baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.2/x86_64/
+gpgcheck=1
+enabled=1
+gpgkey=https://www.mongodb.org/static/pgp/server-4.2.asc
+
+2. sudo yum install mongodb-org  
+3. sudo systemctl daemon-reload  
+4. sudo systemctl enable mongod.service  
+5. sudo systemctl start mongod.service  
+6. sudo systemctl --type=service --state=active | grep mongod  
+
+Install Elastic Search  
+
+1. sudo rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch  
+2. sudo nano /etc/yum.repos.d/elasticsearch.repo  
+**in shell type**  
+[elasticsearch-7.x]  
+name=Elasticsearch repository for 7.x packages  
+baseurl=https://artifacts.elastic.co/packages/oss-7.x/yum  
+gpgcheck=1  
+gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch  
+enabled=1  
+autorefresh=1  
+type=rpm-md  
+
+3. sudo yum install elasticsearch-oss  
+4. sudo nano /etc/elasticsearch/elasticsearch.yml  
+
+5. sudo tee -a /etc/elasticsearch/elasticsearch.yml > /dev/null <<EOT
+cluster.name: graylog  
+action.auto_create_index: false  
+EOT
+6. sudo systemctl daemon-reload  
+7. sudo systemctl enable elasticsearch.service  
+8. sudo systemctl restart elasticsearch.service  
+9. sudo systemctl --type=service --state=active | grep elasticsearch  
+
+### Graylog Install:  
+
+1. sudo rpm -Uvh https://packages.graylog2.org/repo/packages/graylog-4.2-repository_latest.rpm
+2. sudo yum install graylog-server graylog-enterprise-plugins graylog-integrations-plugins graylog-enterprise-integrations-plugins
+3. nano /etc/graylog/server/server.conf
+#go to the line that says http_bind_address=127.0.0.1:9000, under that type
+http_bind_address=172.16.50.5:9000
+
+## Installing NGINX web server:  
+
+    sudo apt update  
+    sudo apt install nginx  
+Check application list:  
+    sudo ufw app list   
+    sudo ufw allow Nginx http  
+    
+
+
