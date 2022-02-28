@@ -41,7 +41,7 @@ set service ssh
 set nat source rule 20 translation address masquerade
 27. set protocols rip interface eth2
 28. set protocols rip network 172.16.50.0/29
-29. set nat destination rule 10 desc
+29. set nat destination rule 10 description http->WEB01
 30. set nat destination rule 10 destination port 80
 31. set nat destination rule 10 inbound-interface eth0
 32. set nat destination rule 10 protocol tcp
