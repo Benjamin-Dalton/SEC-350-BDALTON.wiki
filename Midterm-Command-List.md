@@ -11,7 +11,7 @@ set service ssh
 ### System and routing setup
 
 1. set system hostname fw01-BDalton  
-2. set system name server 10.0.17.2  
+2. set system name-server 10.0.17.2  
 3. set interfaces ethernet eth0 address 10.0.17.114/24  
 4. set interfaces ethernet eth0 description 'BDalton-WAN'  
 5. set interfaces ethernet eth1 address 172.16.50.2/29  
