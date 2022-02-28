@@ -31,11 +31,11 @@ set service ssh
 18. set nat source rule 10 source address 172.16.50.0/29
 19. set nat source rule 10 translation address masquerade
 > commit
-20. set nat source rule 15 description
+20. set nat source rule 15 description NAT from LAN to WAN
 21. set nat source rule 15 outbound-interface eth0
 22. set nat source rule 15 source address 172.16.150.0/24
 23. set nat source rule 15 translation address masquerade
-24. set nat source rule 20 description
+24. set nat source rule 20 description NAT from MGMT to WAN
 25. set nat source rule 20 outbound-interface 'eth0'
 26. set nat source rule 20 source address 172.16.200.0/28  
 set nat source rule 20 translation address masquerade
