@@ -22,7 +22,7 @@ set service ssh
 10. set protocols static route 0.0.0.0/0 next-hop 10.0.17.2  
 > VERY IMPORTANT, also make sure to commit every 10 commands
 11. set service dns forwarding allow-from 172.16.50.0/29
-12. set service dns forwarding allow-from 172.16.50.0/29
+12. set service dns forwarding allow-from 172.16.50.0/24
 13. set service dns forwarding listen-address 172.16.50.2
 14. set service dns forwarding listen-address 172.16.150.2
 15. set service dns forwarding system
